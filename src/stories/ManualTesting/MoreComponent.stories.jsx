@@ -1,4 +1,6 @@
+import React from 'react';
 import { Component } from './Component';
+import { expectResolvedLink } from './expectResolvedLink';
 
 const componentParams = {};
 
@@ -7,6 +9,7 @@ export default {
   component: Component,
   parameters: componentParams,
   tags: ['autodocs'],
+  play: expectResolvedLink,
 };
 
 const details = `Component sourceLinkPrefix: ${componentParams.sourceLinkPrefix}
@@ -21,9 +24,9 @@ STORY_WITH_LINK.parameters = {
 };
 STORY_WITH_LINK.args = {
   expectedLink:
-    'https://github.com/Sirrine-Jonathan/storybook-source-link/blob/main/stories/output/output.js',
-  title: 'STORY_WITH_PREFIX',
-  notes: `Overrides just the prefix, inheriting the link or suffix part from the preview level`,
+    'https://github.com/Sirrine-Jonathan/storybook-source-link/blob/main/src/stories/output/output.js',
+  title: 'STORY_WITH_LINK',
+  notes: `Overrides just the link, inheriting the prefix from the preview level`,
   details: `
 ${details}
 Story sourceLinkPrefix: ${STORY_WITH_LINK.parameters?.sourceLinkPrefix}
@@ -53,7 +56,7 @@ Story sourceLink: ${STORY_WITH_PREFIX.parameters?.sourceLink}
 export const STORY_WITHOUT_PARAMS = Template.bind({});
 STORY_WITHOUT_PARAMS.args = {
   expectedLink:
-    'https://github.com/Sirrine-Jonathan/storybook-source-link/blob/main/stories/ManualTesting/Component.jsx',
+    'https://github.com/Sirrine-Jonathan/storybook-source-link/blob/main/src/stories/ManualTesting/Component.jsx',
   title: 'STORY_WITHOUT_PARAMS',
   notes: `With no params given to the story, it's left to inherit from the component or preview.
      In this case, it inherits both params from the preview level`,

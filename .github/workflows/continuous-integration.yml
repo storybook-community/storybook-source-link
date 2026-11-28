@@ -44,8 +44,10 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
       - name: Run tests
-        run: pnpm test:coverage
+        run: pnpm test:coverage --run
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7
         with:

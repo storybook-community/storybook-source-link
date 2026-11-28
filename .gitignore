@@ -14,3 +14,5 @@ build-storybook.log
 !.yarn/sdks
 !.yarn/versions
 .pnp.*
+coverage/
+__screenshots__/
