@@ -1,27 +1,33 @@
 import React, { memo } from 'react';
 import { RepoIcon } from '@storybook/icons';
 import { useParameter } from 'storybook/manager-api';
-import {
-  IconButton,
-  TooltipMessage,
-  WithTooltip,
-} from 'storybook/internal/components';
+import { Button, Link, PopoverProvider } from 'storybook/internal/components';
+import { styled } from 'storybook/theming/emotion';
 
 import { PARAM_KEY, PREFIX_PARAM_KEY, INFO_LINK, TOOL_ID } from './constants';
 
+const Message = styled.div(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 8,
+  padding: 15,
+  maxWidth: 280,
+  fontSize: theme.typography.size.s2,
+  lineHeight: '18px',
+  color: theme.color.defaultText,
+  '& strong': {
+    fontWeight: theme.typography.weight.bold,
+  },
+}));
+
 const Tooltip = () => (
-  <TooltipMessage
-    title="Source Link"
-    desc={`No repository link set in this story`}
-    links={[
-      {
-        title: 'More Info',
-        onClick: () => {
-          window.open(INFO_LINK);
-        },
-      },
-    ]}
-  />
+  <Message>
+    <strong>Source Link</strong>
+    <span>No repository link set in this story</span>
+    <Link href={INFO_LINK} target="_blank" rel="noopener noreferrer">
+      More Info
+    </Link>
+  </Message>
 );
 
 export const getLink = (prefix: string | null, link: string | null) => {
@@ -40,29 +46,32 @@ export const Tool = memo(function SourceLinkTool() {
   const link = getLink(param_prefix, param_link);
 
   return link ? (
-    <IconButton
+    <Button
       key={TOOL_ID}
-      title={`View Source Repository: ${link}`}
-      active={true}
+      variant="ghost"
+      padding="small"
+      ariaLabel={`View Source Repository: ${link}`}
       onClick={() => {
-        if (link) {
-          window.open(link);
-        }
+        window.open(link);
       }}
-      aria-label={`View Source Repository: ${link}`}
     >
       <RepoIcon />
-    </IconButton>
+    </Button>
   ) : (
-    <WithTooltip placement="top" trigger="click" tooltip={<Tooltip />}>
-      <IconButton
+    <PopoverProvider
+      ariaLabel="Source Link"
+      placement="top"
+      popover={<Tooltip />}
+    >
+      <Button
         key={TOOL_ID}
-        title="View Source Repository"
-        aria-label="View Source Repository"
-        active={false}
+        variant="ghost"
+        padding="small"
+        ariaLabel="View Source Repository"
+        style={{ opacity: 0.6 }}
       >
         <RepoIcon />
-      </IconButton>
-    </WithTooltip>
+      </Button>
+    </PopoverProvider>
   );
 });
