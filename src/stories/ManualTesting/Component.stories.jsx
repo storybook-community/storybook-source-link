@@ -1,4 +1,6 @@
+import React from 'react';
 import { Component } from './Component';
+import { expectResolvedLink } from './expectResolvedLink';
 
 const componentParams = {
   sourceLinkPrefix: 'https://goo',
@@ -9,6 +11,7 @@ export default {
   component: Component,
   parameters: componentParams,
   tags: ['autodocs'],
+  play: expectResolvedLink,
 };
 
 const details = `Component sourceLinkPrefix: ${componentParams.sourceLinkPrefix}
@@ -23,7 +26,7 @@ STORY_WITH_BOTH_PARAMS.parameters = {
   sourceLink: 'flix.com',
 };
 STORY_WITH_BOTH_PARAMS.args = {
-  expectedLink: 'https://www.netflix.com/',
+  expectedLink: 'https://www.netflix.com',
   title: 'STORY_WITH_BOTH_PARAMS',
   notes:
     'No matter what parameters are set at Component or Preview level, Story level supersedes all.',
