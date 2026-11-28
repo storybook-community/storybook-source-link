@@ -24,6 +24,8 @@ jobs:
         run: pnpm install
       - name: Check for linter errors
         run: pnpm lint
+      - name: Check types with TypeScript 7 and 6
+        run: pnpm typecheck
 
   test:
     runs-on: ubuntu-latest

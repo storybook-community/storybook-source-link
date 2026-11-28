@@ -51,7 +51,8 @@
     "start": "run-p build:watch \"storybook --quiet\"",
     "storybook": "storybook dev -p 6006",
     "test": "vitest",
-    "test:coverage": "vitest --coverage"
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit && tsc6 --noEmit"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^21.2.4",
