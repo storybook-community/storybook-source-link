@@ -27,7 +27,8 @@ export default [
   {
     settings: {
       react: {
-        version: 'detect',
+        // 'detect' calls context.getFilename(), which ESLint 10 removed.
+        version: '19.3',
       },
     },
   },
