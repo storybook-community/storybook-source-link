@@ -12,30 +12,35 @@ Provides a link to the story's source in the toolbar.
 
 ## Install
 
+This addon requires Storybook 11. For Storybook 10, use version 5.x.
+
+Run the following command to install the addon and register it in your Storybook configuration:
+
 ```bash
-npm install @storybook-community/storybook-source-link
+npx storybook add @storybook-community/storybook-source-link
 ```
-<br />
 
-Add `storybook-source-code` to your addons array in the config object at `.storybook/main.ts`
+### Manual install
 
-Example:
+```bash
+npm install -D @storybook-community/storybook-source-link
+```
+
+Then add it to the addons array in `.storybook/main.ts`:
 
 ```ts
 // .storybook/main.ts
 
-// Replace your-framework with the framework you are using (e.g., react-webpack5, vue3-vite)
-import type { StorybookConfig } from '@storybook/your-framework';
+// Replace your-framework with the framework you are using (e.g., react-vite, nextjs-vite)
+import { defineMain } from '@storybook/your-framework/node';
 
-const config: StorybookConfig = {
+export default defineMain({
   // ...rest of config
   addons: [
     '@storybook/addon-docs',
-    "@storybook-community/storybook-source-link" // <-- add it here
+    '@storybook-community/storybook-source-link', // <-- add it here
   ],
-};
-
-export default config;
+});
 ```
 
 Without any additional configuration,  
